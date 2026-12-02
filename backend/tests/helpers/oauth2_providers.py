@@ -113,7 +113,7 @@ MICROSOFT = Provider(
         "officeLocation": "12/1110",
         "preferredLanguage": "en-US",
         "surname": "Bowen",
-        "userPrincipalName": "foobar",
+        "userPrincipalName": "foobar@foobar.com",
         "id": "48d31887-5fad-4d73-a9f5-3c356e68a038",
     },
     access_token_body={
