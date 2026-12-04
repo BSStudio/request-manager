@@ -20,7 +20,7 @@ repos:
         name: 'Replace mixed line endings'
         args: [--fix=lf]
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.39.0
+    rev: 0.40.0
     hooks:
       - id: check-github-workflows
       - id: check-renovate
@@ -98,7 +98,7 @@ repos:
           - python
         args: [--config, ./frontend/.prettierrc]
   - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v10.15.0
+    rev: v10.16.0
     hooks:
       - id: eslint
         name: 'Lint TypeScript code'
