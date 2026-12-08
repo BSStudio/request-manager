@@ -95,7 +95,7 @@ profile = "black"
 
 [tool.uv]
 default-groups = ["debug", "dev", "test"]
-# A security fix younger than this needs an exclude-newer-package entry.
+# A security fix younger than this needs a temporary exclude-newer-package entry.
 exclude-newer = "1 day"
 
 [tool.pytest]
