@@ -1,5 +1,5 @@
 # Devcontainer overlay. Adds the `app` workspace container to the dev stack
-# defined in ../docker-compose.dev.yaml (postgres + redis).
+# defined in ../docker-compose.dev.yaml (postgres + redis + mailpit).
 name: request-manager-devcontainer
 services:
   app:
@@ -18,6 +18,8 @@ services:
       - DATABASE_PORT=5432
       - CACHE_REDIS=redis://redis:6379/0
       - CELERY_BROKER=redis://redis:6379/1
+      - MAILPIT_HOST=mailpit
+      - MAILPIT_SMTP_PORT=1025
     depends_on:
       postgres:
         condition: service_healthy
@@ -28,4 +30,7 @@ services:
     ports: !reset []
 
   redis:
+    ports: !reset []
+
+  mailpit:
     ports: !reset []

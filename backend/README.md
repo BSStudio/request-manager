@@ -6,7 +6,7 @@ Django REST API, business logic, Django admin panel and Celery workers for the R
 
 ## Setup
 
-Requires [uv](https://docs.astral.sh/uv/), which installs the Python version pinned in [`.python-version`](.python-version), and a running PostgreSQL + Redis (start them from the repository root with `docker compose -f docker-compose.dev.yaml up -d --wait`).
+Requires [uv](https://docs.astral.sh/uv/), which installs the Python version pinned in [`.python-version`](.python-version), and a running PostgreSQL, Redis and Mailpit (start them from the repository root with `docker compose -f docker-compose.dev.yaml up -d --wait`).
 
 ```bash
 cd backend
@@ -48,12 +48,12 @@ uv run vapid --applicationServerKey
 
 `DJANGO_SETTINGS_MODULE` selects the configuration (`core.settings.*`):
 
-| Module        | Use                                                       |
-| ------------- | --------------------------------------------------------- |
-| `debug`       | Local development (Django Debug Toolbar, console e-mail). |
-| `production`  | Production default.                                       |
-| `staging`     | Staging environment.                                      |
-| `ci` / `test` | Automated tests and CI.                                   |
+| Module        | Use                                                          |
+| ------------- | ------------------------------------------------------------ |
+| `debug`       | Local development (Django Debug Toolbar, e-mail to Mailpit). |
+| `production`  | Production default.                                          |
+| `staging`     | Staging environment.                                         |
+| `ci` / `test` | Automated tests and CI.                                      |
 
 ## Running the workers
 
@@ -63,6 +63,10 @@ Celery is used for asynchronous tasks and scheduled jobs:
 uv run celery -A core worker    # task worker
 uv run celery -A core beat      # scheduler
 ```
+
+## E-mail
+
+With the debug settings, every e-mail goes to the dev stack's Mailpit instead of its recipients: read it at <http://localhost:8581>. E-mails the app sends need a running Celery worker; the `email_*` [management commands](#management-commands) send without one.
 
 ## Testing
 

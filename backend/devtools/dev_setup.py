@@ -198,7 +198,7 @@ def _setup(root: Path, main_checkout: Path | None) -> None:
         env_path.write_bytes(text.encode())
         print(f"    backend/.env points at {overrides['DATABASE_NAME']}.")
 
-    _step("Starting Postgres and Redis")
+    _step("Starting Postgres, Redis and Mailpit")
     _run(
         ["docker", "compose", "-f", "docker-compose.dev.yaml", "up", "-d", "--wait"],
         root,
