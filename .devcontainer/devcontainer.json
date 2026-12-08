@@ -1,7 +1,7 @@
 {
   "name": "request-manager",
-  // Reuse the existing dev stack (postgres + redis) and add an `app` workspace
-  // container on the same compose network so `postgres` / `redis` hostnames resolve.
+  // Reuse the existing dev stack (postgres + redis + mailpit) and add an `app` workspace
+  // container on the same compose network so their hostnames resolve.
   "dockerComposeFile": ["../docker-compose.dev.yaml", "docker-compose.yml"],
   "service": "app",
   "workspaceFolder": "/workspaces/request-manager",
@@ -13,10 +13,11 @@
     },
     "ghcr.io/devcontainers-extra/features/uv:1": {}
   },
-  "forwardPorts": [8000, 5173],
+  "forwardPorts": [8000, 5173, "mailpit:8025"],
   "portsAttributes": {
     "8000": { "label": "backend (Django)" },
-    "5173": { "label": "frontend (Vite)" }
+    "5173": { "label": "frontend (Vite)" },
+    "mailpit:8025": { "label": "e-mails (Mailpit)" }
   },
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "customizations": {

@@ -40,12 +40,27 @@ MIDDLEWARE.insert(0, "debug_toolbar.middleware.DebugToolbarMiddleware")
 INTERNAL_IPS = ["127.0.0.1"]
 
 # Do not send real e-mails
-EMAIL_BACKEND_TYPE = config("EMAIL_BACKEND", default="console")
-if EMAIL_BACKEND_TYPE.casefold() == "console":
+EMAIL_BACKEND_TYPE = config("EMAIL_BACKEND", default="mailpit")
+if EMAIL_BACKEND_TYPE.casefold() == "mailpit":
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    # Not production's EMAIL_HOST: a .env may point it at a real mail server.
+    EMAIL_HOST = config("MAILPIT_HOST", default="localhost")
+    EMAIL_PORT = config("MAILPIT_SMTP_PORT", default=2581, cast=int)
+elif EMAIL_BACKEND_TYPE.casefold() == "console":
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 elif EMAIL_BACKEND_TYPE.casefold() == "file":
     EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
     EMAIL_FILE_PATH = "logs/emails"
+elif EMAIL_BACKEND_TYPE.casefold() != "dummy":
+    raise ImproperlyConfigured("EMAIL_BACKEND must be mailpit, console, file or dummy.")
+
+DEFAULT_REPLY_EMAIL = "reply@example.com"
+WEEKLY_TASK_EMAIL = "weekly@example.com"
+
+GOOGLE_CALENDAR_ID = "NOT_EXISTING"
+GOOGLE_SERVICE_ACCOUNT_KEY_FILE_PATH = None
+
+SCH_EVENTS_TOKEN = "123456789abcdef"  # nosec
 
 # Show debug output on the console
 LOGGING["handlers"]["console"]["level"] = "DEBUG"

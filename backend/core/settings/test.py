@@ -71,6 +71,8 @@ SESSION_ENGINE = "django.contrib.sessions.backends.db"
 # Save celery result to database when running in eager mode
 CELERY_TASK_STORE_EAGER_RESULT = True
 
+LANGUAGE_CODE = "en-us"
+
 # Do not send real e-mails
 EMAIL_BACKEND_LIST = [
     "django.core.mail.backends.filebased.EmailBackend",

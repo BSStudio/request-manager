@@ -10,6 +10,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const { BACKEND_URL, VERSION } = loadEnv(mode, import.meta.dirname, '');
+  const backendUrl = BACKEND_URL || 'http://localhost:8000';
   const version = VERSION || 'dev';
   // Release names are shared across the Sentry organization, hence the app
   // name. The backend reports the same release.
@@ -119,8 +120,10 @@ export default defineConfig(({ mode }) => {
         // production. The header lets Django see the page's HTTPS origin.
         '/api': {
           headers: { 'X-Forwarded-Proto': 'https' },
-          target: BACKEND_URL || 'http://localhost:8000',
+          target: backendUrl,
         },
+        // The images in e-mails.
+        '/static': backendUrl,
       },
     },
   };

@@ -6,8 +6,8 @@ set -euo pipefail
 echo "==> Backend (uv)"
 cd backend
 uv sync
-# The database and Redis defaults already point at the compose services.
-[ -f .env ] || echo "DJANGO_SETTINGS_MODULE = core.settings.debug" > .env
+# The container's environment overrides the addresses in it.
+[ -f .env ] || cp .env.sample .env
 cd ..
 
 echo "==> Frontend (pnpm)"

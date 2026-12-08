@@ -37,13 +37,13 @@ flowchart TD
 ├── backend/         Django REST API, Celery workers, admin panel
 ├── frontend/        Public site and admin dashboard (Vite, TypeScript)
 ├── .devcontainer/   VS Code dev container (Python + Node + uv)
-├── docker-compose.dev.yaml   PostgreSQL + Redis for local development
+├── docker-compose.dev.yaml   PostgreSQL, Redis and Mailpit for local development
 └── docker-compose.yaml       Full production-like stack
 ```
 
 ## Getting started
 
-The fastest way to get a complete toolchain is the **dev container**, which provisions Python, Node and uv and starts PostgreSQL + Redis automatically.
+The fastest way to get a complete toolchain is the **dev container**, which provisions Python, Node and uv and starts PostgreSQL, Redis and Mailpit automatically.
 
 ### Option A — Dev Container (recommended)
 
@@ -58,7 +58,7 @@ The fastest way to get a complete toolchain is the **dev container**, which prov
 Start the infrastructure, then follow each component's README:
 
 ```bash
-docker compose -f docker-compose.dev.yaml up -d --wait   # PostgreSQL + Redis
+docker compose -f docker-compose.dev.yaml up -d --wait   # PostgreSQL, Redis and Mailpit
 ```
 
 - [Backend setup](backend/README.md)
@@ -66,7 +66,7 @@ docker compose -f docker-compose.dev.yaml up -d --wait   # PostgreSQL + Redis
 
 The backend setup ends with `seed_dev_data`, which fills the database with test data.
 
-**Prerequisites for manual setup:** [uv](https://docs.astral.sh/uv/) and Node.js, plus Docker for PostgreSQL + Redis. uv installs the Python version pinned in `backend/.python-version`; the Node.js version is pinned in `frontend/.nvmrc`.
+**Prerequisites for manual setup:** [uv](https://docs.astral.sh/uv/) and Node.js, plus Docker for PostgreSQL, Redis and Mailpit. uv installs the Python version pinned in `backend/.python-version`; the Node.js version is pinned in `frontend/.nvmrc`.
 
 ## Development
 

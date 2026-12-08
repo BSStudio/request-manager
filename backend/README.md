@@ -6,12 +6,12 @@ Django REST API, business logic, Django admin panel and Celery workers for the R
 
 ## Setup
 
-Requires [uv](https://docs.astral.sh/uv/), which installs the Python version pinned in [`.python-version`](.python-version), and a running PostgreSQL + Redis (start them from the repository root with `docker compose -f docker-compose.dev.yaml up -d --wait`).
+Requires [uv](https://docs.astral.sh/uv/), which installs the Python version pinned in [`.python-version`](.python-version), and a running PostgreSQL, Redis and Mailpit (start them from the repository root with `docker compose -f docker-compose.dev.yaml up -d --wait`).
 
 ```bash
 cd backend
 uv sync                        # install dependencies into .venv
-cp .env.sample .env            # then edit it (see below)
+cp .env.sample .env            # works as it is (see below)
 uv run python manage.py migrate
 uv run python manage.py seed_dev_data   # test data, see below
 uv run python manage.py runserver
@@ -23,15 +23,7 @@ In a git worktree, run `uv run python -m devtools.dev_setup` after `uv sync` ins
 
 ### Environment
 
-All settings are read from `backend/.env`. Start from [`.env.sample`](.env.sample), which documents every variable and its default. For local development set the debug settings and point at the dev stack's host ports (`.env.sample`'s defaults are the in-container `postgres` and `redis`):
-
-```ini
-DJANGO_SETTINGS_MODULE = core.settings.debug
-DATABASE_HOST = localhost
-DATABASE_PORT = 5581
-CACHE_REDIS = redis://localhost:6381/0
-CELERY_BROKER = redis://localhost:6381/1
-```
+All settings are read from `backend/.env`. [`.env.sample`](.env.sample) lists every one of them; copied as it is, it runs the app locally.
 
 #### Web push keys
 
@@ -48,12 +40,12 @@ uv run vapid --applicationServerKey
 
 `DJANGO_SETTINGS_MODULE` selects the configuration (`core.settings.*`):
 
-| Module        | Use                                                       |
-| ------------- | --------------------------------------------------------- |
-| `debug`       | Local development (Django Debug Toolbar, console e-mail). |
-| `production`  | Production default.                                       |
-| `staging`     | Staging environment.                                      |
-| `ci` / `test` | Automated tests and CI.                                   |
+| Module        | Use                                                          |
+| ------------- | ------------------------------------------------------------ |
+| `debug`       | Local development (Django Debug Toolbar, e-mail to Mailpit). |
+| `production`  | Production default.                                          |
+| `staging`     | Staging environment.                                         |
+| `ci` / `test` | Automated tests and CI.                                      |
 
 ## Running the workers
 
@@ -63,6 +55,10 @@ Celery is used for asynchronous tasks and scheduled jobs:
 uv run celery -A core worker    # task worker
 uv run celery -A core beat      # scheduler
 ```
+
+## E-mail
+
+With the debug settings, every e-mail goes to the dev stack's Mailpit instead of its recipients: read it at <http://localhost:8581>, or in the dev container at the forwarded port 8025. E-mails the app sends need a running Celery worker; the `email_*` [management commands](#management-commands) send without one.
 
 ## Testing
 

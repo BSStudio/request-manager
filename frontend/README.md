@@ -32,7 +32,7 @@ Configuration is read from `frontend/.env`. Start from [`.env.sample`](.env.samp
 
 Builds also read two variables, which the Docker workflow sets: `VERSION` is the version the footer shows and the app reports to Sentry as the release `request-manager@<version>` (`dev` when unset, as in local builds), and with `SENTRY_AUTH_TOKEN`, which the workflow passes to tag builds only, the build uploads its source maps to Sentry and fails if the upload does. The source maps stay in `build/` for `pnpm analyze`; the Docker image leaves them out.
 
-The app calls the API on its own origin, because the login is a session cookie. In production Django serves both, in development the dev server proxies `/api` to `BACKEND_URL` (default `http://localhost:8000`).
+The app calls the API on its own origin, because the login is a session cookie. In production Django serves both, in development the dev server proxies `/api`, and `/static` for the images in e-mails, to `BACKEND_URL` (default `http://localhost:8000`).
 
 ## UI components
 
