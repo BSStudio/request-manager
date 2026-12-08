@@ -11,7 +11,7 @@ Requires [uv](https://docs.astral.sh/uv/), which installs the Python version pin
 ```bash
 cd backend
 uv sync                        # install dependencies into .venv
-cp .env.sample .env            # then edit it (see below)
+cp .env.sample .env            # works as it is (see below)
 uv run python manage.py migrate
 uv run python manage.py seed_dev_data   # test data, see below
 uv run python manage.py runserver
@@ -23,15 +23,7 @@ In a git worktree, run `uv run python -m devtools.dev_setup` after `uv sync` ins
 
 ### Environment
 
-All settings are read from `backend/.env`. Start from [`.env.sample`](.env.sample), which documents every variable and its default. For local development set the debug settings and point at the dev stack's host ports (`.env.sample`'s defaults are the in-container `postgres` and `redis`):
-
-```ini
-DJANGO_SETTINGS_MODULE = core.settings.debug
-DATABASE_HOST = localhost
-DATABASE_PORT = 5581
-CACHE_REDIS = redis://localhost:6381/0
-CELERY_BROKER = redis://localhost:6381/1
-```
+All settings are read from `backend/.env`. [`.env.sample`](.env.sample) lists every one of them; copied as it is, it runs the app locally.
 
 #### Web push keys
 
