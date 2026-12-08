@@ -58,7 +58,7 @@ uv run celery -A core beat      # scheduler
 
 ## E-mail
 
-With the debug settings, every e-mail goes to the dev stack's Mailpit instead of its recipients: read it at <http://localhost:8581>. E-mails the app sends need a running Celery worker; the `email_*` [management commands](#management-commands) send without one.
+With the debug settings, every e-mail goes to the dev stack's Mailpit instead of its recipients: read it at <http://localhost:8581>, or in the dev container at the forwarded port 8025. E-mails the app sends need a running Celery worker; the `email_*` [management commands](#management-commands) send without one.
 
 ## Testing
 

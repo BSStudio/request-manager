@@ -51,15 +51,15 @@ elif EMAIL_BACKEND_TYPE.casefold() == "console":
 elif EMAIL_BACKEND_TYPE.casefold() == "file":
     EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
     EMAIL_FILE_PATH = "logs/emails"
+elif EMAIL_BACKEND_TYPE.casefold() != "dummy":
+    raise ImproperlyConfigured("EMAIL_BACKEND must be mailpit, console, file or dummy.")
 
 DEFAULT_REPLY_EMAIL = "reply@example.com"
 WEEKLY_TASK_EMAIL = "weekly@example.com"
 
-# Do not create real calendar events
 GOOGLE_CALENDAR_ID = "NOT_EXISTING"
 GOOGLE_SERVICE_ACCOUNT_KEY_FILE_PATH = None
 
-# Random external token
 SCH_EVENTS_TOKEN = "123456789abcdef"  # nosec
 
 # Show debug output on the console
