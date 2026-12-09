@@ -14,7 +14,8 @@ _UNTRACED_PATHS = ("/health", "/livez", "/readyz")
 
 # The email and phone patterns match backstage's lib/observability/scrub.ts.
 _PATTERNS = [
-    re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"),
+    # The last part starts with a letter, so releases like app@1.2.3 survive.
+    re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-zA-Z][\w-]+"),
     re.compile(
         r"(?:\+|00)\d[\d\s\-./()]{6,}\d"
         r"|\b06[\s\-./]?\d{1,2}[\s\-./]?\d{3}[\s\-./]?\d{3,4}\b"
@@ -37,6 +38,9 @@ def redact(text: str) -> str:
 
 
 def traces_sampler(context: dict[str, Any]) -> float:
+    # Celery beat's own database queries, each a trace without this.
+    if "wsgi_environ" not in context and "celery_job" not in context:
+        return 0
     path = context.get("wsgi_environ", {}).get("PATH_INFO", "")
     if path.startswith(_UNTRACED_PATHS):
         return 0
