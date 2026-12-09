@@ -2,6 +2,8 @@ import { useSyncExternalStore } from 'react';
 
 type BeforeInstallPromptEvent = Event & { prompt: () => Promise<void> };
 
+const UPDATE_CHECK_INTERVAL = 60 * 60 * 1000;
+
 let installPrompt: BeforeInstallPromptEvent | null = null;
 const listeners = new Set<() => void>();
 
@@ -40,6 +42,16 @@ export function setAppBadge(count: number) {
   // Browsers may refuse it, e.g. outside an installed app; nothing to do then.
   (count ? navigator.setAppBadge(count) : navigator.clearAppBadge()).catch(
     () => {},
+  );
+}
+
+// Tabs of the admin stay open for days.
+export function checkForUpdates(registration?: ServiceWorkerRegistration) {
+  if (!registration) return;
+  // Offline the check fails; the next one tries again.
+  setInterval(
+    () => registration.update().catch(() => {}),
+    UPDATE_CHECK_INTERVAL,
   );
 }
 

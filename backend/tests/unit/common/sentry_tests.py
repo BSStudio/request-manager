@@ -18,6 +18,7 @@ def request_context(path, **context):
     "value",
     [
         "kovacs.anna@example.com",
+        "kovacs.anna@mail.example.co.uk",
         "+36 30 123 4567",
         "06 30 123 4567",
         "10.1.2.3",
@@ -31,6 +32,14 @@ def test_redact_replaces_personal_data(value):
 def test_redact_keeps_username_id_and_path():
     text = "kovacs.anna 4242 /api/v1/requests/17 12:30:05"
     assert redact(text) == text
+
+
+@pytest.mark.parametrize(
+    "release",
+    ["request-manager@2.0.3", "request-manager@0.0.0+215d17b", "request-manager@dev"],
+)
+def test_redact_keeps_release(release):
+    assert redact(release) == release
 
 
 def test_redact_handles_postgres_unique_violation():
@@ -67,6 +76,11 @@ def test_traces_sampler_samples_requests_and_tasks_at_the_budgeted_rate():
     assert TRACES_SAMPLE_RATE == 0.5
     assert traces_sampler(request_context("/api/v1/requests")) == 0.5
     assert traces_sampler({"celery_job": {"task": "core.tasks.x"}}) == 0.5
+
+
+@pytest.mark.parametrize("parent_sampled", [None, True])
+def test_traces_sampler_drops_queries_outside_requests_and_tasks(parent_sampled):
+    assert traces_sampler({"parent_sampled": parent_sampled}) == 0
 
 
 @pytest.mark.parametrize(("parent_sampled", "rate"), [(True, 1.0), (False, 0.0)])

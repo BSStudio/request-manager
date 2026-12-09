@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
-const UPDATE_CHECK_INTERVAL = 60 * 60 * 1000;
+import { checkForUpdates } from 'helpers/pwa';
 
 // Registers the service worker. A new deploy waits until the user reloads
 // through update(), so an open page never mixes two versions.
@@ -11,11 +11,7 @@ export function useAppUpdate() {
     needRefresh: [needRefresh],
     updateServiceWorker,
   } = useRegisterSW({
-    // Tabs of the admin stay open for days.
-    onRegisteredSW(_url, registration) {
-      if (!registration) return;
-      setInterval(() => void registration.update(), UPDATE_CHECK_INTERVAL);
-    },
+    onRegisteredSW: (_url, registration) => checkForUpdates(registration),
   });
 
   const update = useCallback(
