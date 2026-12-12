@@ -26,4 +26,5 @@ export interface VideoAdminRetrieve {
   title: string;
   additional_data: any;
   edited_at: string | null;
+  website_draft_url: string | null;
 }

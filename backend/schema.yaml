@@ -4800,6 +4800,10 @@ components:
           format: date
           readOnly: true
           nullable: true
+        website_draft_url:
+          type: string
+          nullable: true
+          readOnly: true
       required:
         - additional_data
         - avg_rating
@@ -4810,6 +4814,7 @@ components:
         - status
         - status_by_admin
         - title
+        - website_draft_url
     VideoAdminSearch:
       type: object
       properties:
