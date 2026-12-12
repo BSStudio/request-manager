@@ -49,7 +49,7 @@ const AddCrewDialog = forwardRef<React.Ref<HTMLDivElement>, AddCrewDialogProps>(
       await mutateAsync({ ...data, member: data.member.id })
         .then(async () => {
           await queryClient.invalidateQueries({
-            queryKey: queryKeys.requestCrew(requestId),
+            queryKey: queryKeys.request(requestId),
           });
           onHide();
           reset();

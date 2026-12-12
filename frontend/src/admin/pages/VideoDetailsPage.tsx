@@ -417,6 +417,19 @@ const VideoDetailsPage = () => {
                       to: queryResult.additional_data.publishing.website,
                     }}
                   />
+                ) : queryResult.website_draft_url ? (
+                  <LinkButton
+                    buttonProps={{
+                      className: 'p-button-sm p-button-text px-1 py-0',
+                      icon: 'pi pi-external-link',
+                      label: 'Közzététel a honlapon',
+                    }}
+                    linkProps={{
+                      rel: 'noopener noreferrer',
+                      target: '_blank',
+                      to: queryResult.website_draft_url,
+                    }}
+                  />
                 ) : (
                   <></>
                 )

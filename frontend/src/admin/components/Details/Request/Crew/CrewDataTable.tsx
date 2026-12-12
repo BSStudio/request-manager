@@ -73,13 +73,13 @@ const CrewDataTable = ({ requestId }: CrewDataTableProps) => {
     await deleteCrew(id)
       .then(async () => {
         await queryClient.invalidateQueries({
-          queryKey: queryKeys.requestCrew(requestId),
+          queryKey: queryKeys.request(requestId),
         });
       })
       .catch(async (error) => {
         if (isNotFound(error)) {
           await queryClient.invalidateQueries({
-            queryKey: queryKeys.requestCrew(requestId),
+            queryKey: queryKeys.request(requestId),
           });
         }
         showErrorToast(error);
@@ -171,13 +171,13 @@ const CrewDataTable = ({ requestId }: CrewDataTableProps) => {
     })
       .then(async () => {
         await queryClient.invalidateQueries({
-          queryKey: queryKeys.requestCrew(requestId),
+          queryKey: queryKeys.request(requestId),
         });
       })
       .catch(async (error) => {
         if (isNotFound(error)) {
           await queryClient.invalidateQueries({
-            queryKey: queryKeys.requestCrew(requestId),
+            queryKey: queryKeys.request(requestId),
           });
         }
         showErrorToast(error);
