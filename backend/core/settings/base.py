@@ -411,6 +411,12 @@ TURNSTILE_SECRET_KEY = config("TURNSTILE_SECRET_KEY", default=None)
 # Published videos are posted here; without it, nothing is posted.
 MATTERMOST_WEBHOOK_URL = config("MATTERMOST_WEBHOOK_URL", default=None)
 
+# Website
+# https://github.com/kir-dev/bss-stack
+
+# New videos on it can be started from here.
+WEBSITE_URL = config("WEBSITE_URL", default="https://bsstudio.hu")
+
 # Web push
 # https://datatracker.ietf.org/doc/html/rfc8292
 

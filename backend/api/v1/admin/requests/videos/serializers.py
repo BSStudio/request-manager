@@ -13,6 +13,7 @@ from api.v1.admin.requests.helpers import handle_additional_data
 from api.v1.admin.users.serializers import UserNestedListSerializer
 from video_requests.models import Video
 from video_requests.utilities import is_status_by_admin, update_video_status
+from video_requests.website import get_website_draft_url
 
 
 class VideoAdminListSerializer(Serializer):
@@ -36,6 +37,11 @@ class VideoAdminListSerializer(Serializer):
 class VideoAdminRetrieveSerializer(VideoAdminListSerializer):
     additional_data = JSONField(read_only=True)
     edited_at = DateField(allow_null=True, read_only=True)
+    website_draft_url = SerializerMethodField(read_only=True)
+
+    @staticmethod
+    def get_website_draft_url(obj) -> str | None:
+        return get_website_draft_url(obj)
 
 
 class VideoAdminCreateUpdateSerializer(ModelSerializer):

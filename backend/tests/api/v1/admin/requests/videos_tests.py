@@ -45,6 +45,7 @@ def assert_retrieve_response_keys(video):
             "status",
             "status_by_admin",
             "title",
+            "website_draft_url",
         ],
     )
 

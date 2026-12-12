@@ -11,6 +11,9 @@ pytestmark = pytest.mark.django_db
 mark_sent_notifications = import_module(
     "video_requests.migrations.0015_mark_sent_notifications"
 ).mark_sent_notifications
+rename_videotechnikus = import_module(
+    "video_requests.migrations.0016_rename_videotechnikus"
+).rename_videotechnikus
 
 
 def test_old_acceptances_and_published_videos_are_marked_as_notified():
@@ -42,3 +45,22 @@ def test_old_acceptances_and_published_videos_are_marked_as_notified():
         "notification_sent_to_user": True,
     }
     assert "publishing" not in coded.additional_data
+
+
+def test_videotechnikus_is_renamed_on_crew_members_and_in_their_history():
+    capitalized, lowercase, other = (
+        baker.make("video_requests.CrewMember", position=position)
+        for position in ("Videotechnikus", "videotechnikus", "Hangtechnikus")
+    )
+
+    rename_videotechnikus(apps, None)
+
+    for crew_member, position in (
+        (capitalized, "Videótechnikus"),
+        (lowercase, "Videótechnikus"),
+        (other, "Hangtechnikus"),
+    ):
+        crew_member.refresh_from_db()
+        assert crew_member.position == position
+        # The rename is not a change of its own in the history.
+        assert crew_member.history.get().position == position

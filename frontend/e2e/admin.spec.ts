@@ -33,6 +33,18 @@ async function editVideo(page: Page, change: () => Promise<void>) {
   await expect(page).not.toHaveURL(/\/edit$/);
 }
 
+async function addCrewMember(page: Page, member: string, position: string) {
+  await page.getByRole('tab', { name: 'Stáb' }).click();
+  await page.getByRole('button', { name: 'Új stábtag' }).click();
+  const crew = page.getByRole('dialog', { name: 'Új stábtag hozzáadása' });
+  await pick(page, crew.getByLabel('Stábtag', { exact: true }), member);
+  await pick(page, crew.getByLabel('Pozíció', { exact: true }), position);
+  await crew.getByRole('button', { exact: true, name: 'Mentés' }).click();
+  await expect(page.getByRole('row').filter({ hasText: member })).toContainText(
+    position,
+  );
+}
+
 test.describe('as an admin', () => {
   test.use({ storageState: loginAs('admin.aladar') });
 
@@ -78,19 +90,7 @@ test.describe('as a crew member', () => {
     await expect(page.getByText('Felkérés módosítva')).toBeVisible();
     await expect(status(page)).toContainText('Leforgatva');
 
-    await page.getByRole('tab', { name: 'Stáb' }).click();
-    await page.getByRole('button', { name: 'Új stábtag' }).click();
-    const crew = page.getByRole('dialog', { name: 'Új stábtag hozzáadása' });
-    await pick(
-      page,
-      crew.getByLabel('Stábtag', { exact: true }),
-      'Kamera Károly',
-    );
-    await pick(page, crew.getByLabel('Pozíció', { exact: true }), 'Operatőr');
-    await crew.getByRole('button', { exact: true, name: 'Mentés' }).click();
-    await expect(
-      page.getByRole('row').filter({ hasText: 'Kamera Károly' }),
-    ).toContainText('Operatőr');
+    await addCrewMember(page, 'Kamera Károly', 'Operatőr');
 
     await recording(page).getByRole('button', { name: 'Szerkesztés' }).click();
     await recording(page)
@@ -113,6 +113,40 @@ test.describe('as a crew member', () => {
     const editedAt = detailsRow(page, 'Megvágva');
     await expect(editedAt).toContainText('Még nincs megvágva');
 
+    const website = detailsRow(page, 'Elérési út');
+    const draftLink = website.getByRole('link', {
+      name: 'Közzététel a honlapon',
+    });
+    await expect(draftLink).toBeVisible();
+
+    // The link carries the crew, so it must follow a change on the request.
+    await page
+      .getByRole('banner')
+      .getByRole('link', { name: 'Kari gólyabál' })
+      .click();
+    await addCrewMember(page, 'Szerkesztő Szilvia', 'Rendező');
+    await page.getByRole('tab', { name: 'Videók' }).click();
+    await page
+      .getByRole('row')
+      .filter({ hasText: 'Aftermovie' })
+      .getByRole('link', { name: 'Ugrás a videóhoz' })
+      .click();
+    await expect(async () => {
+      const draftUrl = new URL((await draftLink.getAttribute('href')) ?? '');
+      expect(draftUrl.pathname).toBe('/admin/videos/new');
+      const data = draftUrl.searchParams.get('data') ?? '';
+      expect(
+        JSON.parse(Buffer.from(data, 'base64url').toString()),
+      ).toMatchObject({
+        crew: {
+          Operatőr: ['kamera.karoly'],
+          Rendező: ['szerk.szilvia'],
+          Vágó: ['vago.vilma'],
+        },
+        title: 'Aftermovie',
+      });
+    }).toPass({ timeout: 5000 });
+
     await editVideo(page, () =>
       page.getByRole('checkbox', { name: 'Megvágva' }).check(),
     );
@@ -130,6 +164,11 @@ test.describe('as a crew member', () => {
       await page.getByLabel('Videó elérési útja').fill(videoUrl);
     });
     await expect(status(page)).toContainText('Közzétéve');
+    await expect(website.getByRole('link', { name: 'Ugrás' })).toHaveAttribute(
+      'href',
+      videoUrl,
+    );
+    await expect(draftLink).toBeHidden();
     await page.getByRole('tab', { name: 'Feladatok' }).click();
     await expect(
       page.getByText('Megosztás közösségi platformokon'),
