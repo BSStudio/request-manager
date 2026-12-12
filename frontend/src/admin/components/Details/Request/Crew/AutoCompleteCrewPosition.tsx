@@ -23,7 +23,7 @@ const positionSuggestions = [
       'Mikroportos',
       'Rendező',
       'Stream',
-      'Videotechnikus',
+      'Videótechnikus',
     ],
     label: 'Élő közvetítés',
   },
