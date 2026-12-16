@@ -237,8 +237,8 @@ importers:
         specifier: 7.0.0
         version: 7.0.0
       primelocale:
-        specifier: github:primefaces/primelocale#2.9.0
-        version: https://codeload.github.com/primefaces/primelocale/tar.gz/9ec64592ed4fa2064d9c6354d6f191e67da680d1
+        specifier: 2.9.0
+        version: 2.9.0
       primereact:
         specifier: 10.9.9
         version: 10.9.9(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4547,9 +4547,8 @@ packages:
   primeicons@7.0.0:
     resolution: {integrity: sha512-jK3Et9UzwzTsd6tzl2RmwrVY/b8raJ3QZLzoDACj+oTJ0oX7L9Hy+XnVwgo4QVKlKpnP/Ur13SXV/pVh4LzaDw==}
 
-  primelocale@https://codeload.github.com/primefaces/primelocale/tar.gz/9ec64592ed4fa2064d9c6354d6f191e67da680d1:
-    resolution: {gitHosted: true, integrity: sha512-9hXCHpYtLqOjFMqQMwXaSt4uQcyAnpbesYh3RcGaEsL51UVgRVxfWUTMKRArXoXvhooQ/SD6Llbr5ImpKPRqtQ==, tarball: https://codeload.github.com/primefaces/primelocale/tar.gz/9ec64592ed4fa2064d9c6354d6f191e67da680d1}
-    version: 2.9.0
+  primelocale@2.9.0:
+    resolution: {integrity: sha512-4vk1MFMTAQ4djETrW6MtiKJAw72gVlec4+PdAMJx7inVTl4MKxYFwhxcYlEUVlYe4mt3E9+HpdNxmAhqFVPq+w==}
     engines: {node: '>=18.0.0', npm: '>=8.6.0'}
 
   primereact@10.9.9:
@@ -9670,7 +9669,7 @@ snapshots:
 
   primeicons@7.0.0: {}
 
-  primelocale@https://codeload.github.com/primefaces/primelocale/tar.gz/9ec64592ed4fa2064d9c6354d6f191e67da680d1: {}
+  primelocale@2.9.0: {}
 
   primereact@10.9.9(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:

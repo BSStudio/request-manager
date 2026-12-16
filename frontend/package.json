@@ -22,7 +22,7 @@
     "mediainfo.js": "0.3.9",
     "primeflex": "3.3.1",
     "primeicons": "7.0.0",
-    "primelocale": "github:primefaces/primelocale#2.9.0",
+    "primelocale": "2.9.0",
     "primereact": "10.9.9",
     "radix-ui": "1.8.4",
     "react": "19.3.1",

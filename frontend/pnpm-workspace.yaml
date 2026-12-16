@@ -1,4 +1,3 @@
 allowBuilds:
   '@openapitools/openapi-generator-cli': true
-  primelocale@https://codeload.github.com/primefaces/primelocale/tar.gz/ca1dc4705eb79249e8b7af5ec508f8159589ef71: true
   unrs-resolver: true
