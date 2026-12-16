@@ -9,11 +9,13 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "The OpenAPI generator JAR that generates the frontend's API client.",
+      "description": "The OpenAPI generator JAR that generates the frontend's API client, looked up on GitHub because Maven Central rate limits Renovate.",
       "managerFilePatterns": ["/^frontend/openapitools\\.json$/"],
       "matchStrings": ["\"version\": \"(?<currentValue>[^\"]+)\""],
-      "datasourceTemplate": "maven",
-      "depNameTemplate": "org.openapitools:openapi-generator-cli"
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "org.openapitools:openapi-generator-cli",
+      "packageNameTemplate": "OpenAPITools/openapi-generator",
+      "extractVersionTemplate": "^v(?<version>.+)$"
     }
   ],
   "packageRules": [
