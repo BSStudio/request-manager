@@ -37,14 +37,14 @@ ci = ["pytest-github-actions-annotate-failures==0.4.3"]
 debug = ["django-debug-toolbar==9.0.0"]
 dev = [
     "pre-commit==4.7.0",
-    "psycopg[binary]==3.3.10"
+    "psycopg[binary]==3.3.11"
 ]
 prod = [
     "gunicorn==27.0.1",
-    "psycopg[c]==3.3.10"
+    "psycopg[c]==3.3.11"
 ]
 test = [
-    "model_bakery==1.25.1",
+    "model_bakery==1.26.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "pytest-django==4.14.0",
